@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Share a recipe{% endblock %}
+
+{% block content %}
+<h1>Share a recipe</h1>
+<form class="form" method="POST" enctype="multipart/form-data">
+  <label>
+    Title *
+    <input type="text" name="title" required maxlength="120"
+           value="{{ form.title if form else '' }}" placeholder="Grandma's lentil soup">
+  </label>
+
+  <label>
+    Your name
+    <input type="text" name="author" maxlength="80"
+           value="{{ form.author if form else '' }}" placeholder="Anonymous">
+  </label>
+
+  <label>
+    Category
+    <select name="category">
+      {% for c in categories %}
+      <option value="{{ c }}" {% if form and form.category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Short description
+    <textarea name="description" rows="2" maxlength="300"
+              placeholder="A warming soup for cold days.">{{ form.description if form else '' }}</textarea>
+  </label>
+
+  <label>
+    Ingredients * <small>(one per line)</small>
+    <textarea name="ingredients" rows="6" required
+              placeholder="1 cup red lentils&#10;1 onion&#10;2 tbsp olive oil">{{ form.ingredients if form else '' }}</textarea>
+  </label>
+
+  <label>
+    Instructions * <small>(one step per line)</small>
+    <textarea name="instructions" rows="6" required
+              placeholder="Chop the onion.&#10;Sauté in olive oil.&#10;Add lentils and water, simmer 25 min.">{{ form.instructions if form else '' }}</textarea>
+  </label>
+
+  <label>
+    Photo <small>(png, jpg, gif or webp — stored in S3)</small>
+    <input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp">
+  </label>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">Share recipe</button>
+    <a class="btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

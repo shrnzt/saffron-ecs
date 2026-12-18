@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+<article class="recipe">
+  <div class="recipe-header">
+    {% if recipe.image_url %}
+      <img class="recipe-img" src="{{ recipe.image_url }}" alt="{{ recipe.title }}">
+    {% endif %}
+    <div>
+      <span class="tag">{{ recipe.category }}</span>
+      <h1>{{ recipe.title }}</h1>
+      <p class="byline">Shared by {{ recipe.author }}</p>
+      {% if recipe.description %}<p class="lead">{{ recipe.description }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="recipe-columns">
+    <section>
+      <h2>Ingredients</h2>
+      <ul class="ingredients">
+        {% for line in recipe.ingredients.splitlines() if line.strip() %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Instructions</h2>
+      <ol class="instructions">
+        {% for line in recipe.instructions.splitlines() if line.strip() %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <div class="recipe-actions">
+    <a class="btn-secondary" href="{{ url_for('index') }}">← Back to recipes</a>
+    <form method="POST" action="{{ url_for('delete_recipe', recipe_id=recipe.id) }}"
+          onsubmit="return confirm('Delete this recipe?');">
+      <button class="btn-danger" type="submit">Delete recipe</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

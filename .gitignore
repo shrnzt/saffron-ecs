@@ -1,0 +1,12 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+.env.*
+.claude/
+*.zip
+infrastructure/task-definition.json
